@@ -1,8 +1,7 @@
 {
   "name": "dsc-2.0",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "DSC 2.0 Portfolio",
   "scripts": {
     "start": "node index.js",
     "dev": "node index.js",
