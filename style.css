@@ -1,0 +1,896 @@
+/* ==========================================================================
+   DSC 2.0 — Editorial Hero & Navigation
+   Faithfully adapted from PIXORA editorial grid aesthetic
+   ========================================================================== */
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f2ece4;
+  --text: #0a0a0a;
+  --accent: #d42027;
+  --muted: #7a7570;
+  --font: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ==========================================================================
+   EDITORIAL PRELOADER (WarholArts / Blacklead Studio Style)
+   Full-screen split curtain with bold typography & asset-bound 99% logic
+   ========================================================================== */
+
+body.loading {
+  overflow: hidden;
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.preloader-curtain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 50.5%;
+  background: var(--text);
+  z-index: 1;
+}
+
+.preloader-curtain-top {
+  top: 0;
+}
+
+.preloader-curtain-bottom {
+  bottom: 0;
+}
+
+.preloader-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.4rem 4vw;
+  color: var(--bg);
+  pointer-events: none;
+}
+
+.preloader-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.preloader-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.preloader-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  animation: pulseDot 1.4s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.6;
+  }
+}
+
+.preloader-brand {
+  font-weight: 700;
+}
+
+.preloader-status {
+  opacity: 0.45;
+  letter-spacing: 0.18em;
+}
+
+.preloader-year {
+  opacity: 0.45;
+}
+
+.preloader-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+}
+
+.preloader-word-wrap {
+  overflow: hidden;
+  height: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preloader-word {
+  font-size: clamp(0.9rem, 1.8vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.preloader-counter-wrap {
+  display: flex;
+  align-items: baseline;
+  user-select: none;
+}
+
+.preloader-counter {
+  font-family: var(--font);
+  font-size: clamp(5.5rem, 19vw, 17rem);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  color: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+
+.preloader-percent {
+  font-size: clamp(1.8rem, 5vw, 4.5rem);
+  font-weight: 700;
+  color: var(--accent);
+  margin-left: 0.4rem;
+}
+
+.preloader-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.preloader-tagline {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+
+.preloader-progress-track {
+  width: 100%;
+  height: 2px;
+  background: rgba(242, 236, 228, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.preloader-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--accent);
+}
+
+/* ==========================================================================
+   NAVIGATION — Minimal, fixed
+   ========================================================================== */
+
+nav.flex {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.6rem 3rem;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.nav-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--text);
+  border-radius: 50%;
+  display: block;
+}
+
+.nav-logo {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.nav-menu-btn {
+  width: 42px;
+  height: 42px;
+  background: var(--text);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-menu-btn:hover {
+  transform: scale(1.08);
+}
+
+.menu-line {
+  display: block;
+  width: 17px;
+  height: 2px;
+  background: var(--bg);
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+
+.hero {
+  padding: 4.5rem 5vw 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   IMAGE GRID — Unified 9-Column Zigzag CSS Grid
+   Row 1: Columns 2, 4, 5 (Center Tagline), 6, 8 (Outer Columns 1 & 9 Inset)
+   Row 2: Columns 1, 3, 7, 9 (Outer Columns 1 & 9 Flush for Zigzag Alignment)
+   ========================================================================== */
+
+.hero-image-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 2.2fr repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 1.2vw;
+  row-gap: 1.4vw;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 1.6vw;
+}
+
+/* Staggered Zigzag Slot Mapping */
+.gi-1 {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.gi-2 {
+  grid-column: 4;
+  grid-row: 1;
+}
+
+.gi-tagline {
+  grid-column: 5;
+  grid-row: 1;
+}
+
+.gi-3 {
+  grid-column: 6;
+  grid-row: 1;
+}
+
+.gi-4 {
+  grid-column: 8;
+  grid-row: 1;
+}
+
+.gi-5 {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.gi-6 {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.gi-7 {
+  grid-column: 7;
+  grid-row: 2;
+}
+
+.gi-8 {
+  grid-column: 9;
+  grid-row: 2;
+}
+
+/* Photo Cards — 4:5 portrait aspect ratio with 15% border cut */
+.grid-item {
+  position: relative;
+  background: #e2dbd2;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.grid-item:not(.gi-tagline) {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 0;
+  transform-origin: center center;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.08));
+  will-change: transform, filter;
+}
+
+/* Shared Base for Skeleton & Image (Saves space & resources) */
+.grid-item .skeleton,
+.grid-item .hero-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Skeleton Loading Placeholder */
+.skeleton {
+  background: linear-gradient(90deg,
+      #e2dbd2 0%,
+      #ece5dc 50%,
+      #e2dbd2 100%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.8s infinite ease-in-out;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Image defaults — GSAP controls opacity, scale, filter transitions */
+.grid-item .hero-img {
+  object-fit: cover;
+  transform: scale(1.24);
+  transform-origin: center center;
+  filter: grayscale(100%) contrast(108%);
+  opacity: 0;
+  will-change: transform, filter, opacity;
+}
+
+/* Tagline in grid center */
+.gi-tagline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: transparent;
+  cursor: default;
+  clip-path: none !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+.gi-tagline:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  z-index: 1 !important;
+}
+
+.hero-tagline {
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+/* ==========================================================================
+   GIANT TITLE STRIP — "DEVELOPER ... COMMUNITY"
+   Massive red typography, matches PIXORA "DESIGN STUDIO" layout
+   ========================================================================== */
+
+.hero-title-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.8vw 0 1vw;
+  gap: 0;
+}
+
+.hero-mega-text {
+  font-family: var(--font);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  user-select: none;
+  font-size: clamp(2.5rem, 7.2vw, 11rem);
+}
+
+/* Center Info Block */
+.hero-title-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex-shrink: 10;
+  min-width: 100px;
+  gap: 0.1rem;
+  padding: 0 0.5vw;
+}
+
+.title-center-line-1 {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text);
+}
+
+.title-center-line-2,
+.title-center-line-3 {
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+
+.title-center-rule {
+  display: block;
+  width: 80px;
+  height: 2.5px;
+  background: var(--accent);
+  margin-top: 0.4rem;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   FULLSCREEN MENU OVERLAY
+   ========================================================================== */
+
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--text);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.6rem 3rem;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.menu-overlay-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Close button — X shape */
+.menu-close-btn {
+  background: var(--bg) !important;
+}
+
+.menu-close-btn .menu-line {
+  background: var(--text);
+}
+
+.menu-close-btn .menu-line:first-child {
+  transform: rotate(45deg) translate(2.5px, 2.5px);
+}
+
+.menu-close-btn .menu-line:last-child {
+  transform: rotate(-45deg) translate(2.5px, -2.5px);
+}
+
+/* Nav links */
+.menu-nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-left: 6vw;
+}
+
+.menu-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.menu-link {
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  font-weight: 700;
+  color: var(--bg);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  position: relative;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: color 0.35s ease;
+}
+
+.menu-link::before {
+  content: attr(data-index);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(242, 236, 228, 0.35);
+  letter-spacing: 0.05em;
+  min-width: 1.5rem;
+}
+
+.menu-link:hover {
+  color: var(--accent);
+}
+
+/* Footer inside menu */
+.menu-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.menu-socials {
+  display: flex;
+  gap: 2rem;
+}
+
+.menu-socials a {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(242, 236, 228, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: color 0.35s ease;
+}
+
+.menu-socials a:hover {
+  color: var(--bg);
+}
+
+.menu-copyright {
+  font-size: 0.75rem;
+  color: rgba(242, 236, 228, 0.3);
+  letter-spacing: 0.05em;
+}
+
+/* Prevent scroll when menu is open */
+body.menu-open {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   FIXED BOTTOM GAUSSIAN BLUR OVERLAY (25% Viewport Height)
+   Stays firmly fixed at the viewport bottom while scrolling
+   ========================================================================== */
+
+.bottom-blur {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30vh;
+  min-height: 140px;
+  pointer-events: none;
+  z-index: 90;
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.35) 25%, rgba(0, 0, 0, 1) 50%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.35) 25%, rgba(0, 0, 0, 1) 50%);
+}
+
+/* ==========================================================================
+   RED THEME SECTION — About
+   ========================================================================== */
+
+.red-section {
+  background: var(--accent);
+  color: var(--bg);
+  padding: 6rem 5vw 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.red-section-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.red-section-header {
+  flex-shrink: 0;
+}
+
+.red-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  opacity: 0.6;
+  margin-bottom: 1.4rem;
+}
+
+.red-heading {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: clamp(2.8rem, 6vw, 6.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--bg);
+}
+
+.red-section-body {
+  max-width: 480px;
+  padding-top: 1rem;
+}
+
+.red-description {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(242, 236, 228, 0.8);
+  margin-bottom: 3rem;
+}
+
+.red-stats {
+  display: flex;
+  gap: 3rem;
+}
+
+.red-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.red-stat-number {
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--bg);
+}
+
+.red-stat-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.55;
+}
+
+/* Scrolling Marquee */
+.red-section-marquee {
+  margin-top: 4rem;
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 1px solid rgba(242, 236, 228, 0.15);
+  padding-top: 1.2rem;
+}
+
+.red-section-marquee span {
+  display: inline-block;
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(242, 236, 228, 0.25);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+footer {
+  padding: 2rem 3rem;
+}
+
+/* ==========================================================================
+   ANIMATIONS — Controlled by GSAP (see menu.js)
+   ========================================================================== */
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .hero {
+    padding: 5.5rem 3vw 0;
+  }
+
+  .hero-image-grid {
+    column-gap: 0.8vw;
+    row-gap: 1vw;
+  }
+}
+
+@media (max-width: 768px) {
+  nav.flex {
+    padding: 1.2rem 1.5rem;
+  }
+
+  .hero {
+    padding: 5rem 4vw 0;
+  }
+
+  .hero-image-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 2vw;
+  }
+
+  .gi-tagline {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding: 1rem 0;
+  }
+
+  .gi-1 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .gi-2 {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .gi-3 {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  .gi-4 {
+    grid-column: 4;
+    grid-row: 2;
+  }
+
+  .gi-5 {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .gi-6 {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .gi-7 {
+    grid-column: 3;
+    grid-row: 3;
+  }
+
+  .gi-8 {
+    grid-column: 4;
+    grid-row: 3;
+  }
+
+  .hero-title-strip {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 0;
+  }
+
+  .hero-mega-text {
+    font-size: clamp(2.5rem, 14vw, 7rem);
+  }
+
+  .hero-title-center {
+    order: 3;
+    padding: 0.5rem 0;
+  }
+
+  .red-section-inner {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .red-section-body {
+    max-width: 100%;
+  }
+
+  .red-stats {
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-image-grid {
+    gap: 1.6vw;
+  }
+
+  .hero-mega-text {
+    font-size: clamp(2rem, 16vw, 5rem);
+  }
+
+  .hero-tagline {
+    font-size: 0.7rem;
+  }
+
+  .red-section {
+    padding: 4rem 5vw 2rem;
+  }
+
+  .red-stats {
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+}

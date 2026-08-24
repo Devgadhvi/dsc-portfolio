@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSC 2.0 — Developer Student Community</title>
+  <meta name="description"
+    content="DSC 2.0 is a creative developer community building the future through code, design and innovation.">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Editorial Preloader (WarholArts / Blacklead Studio Style) -->
+  <div class="preloader" id="preloader" aria-live="polite">
+    <div class="preloader-curtain preloader-curtain-top"></div>
+    <div class="preloader-curtain preloader-curtain-bottom"></div>
+    <div class="preloader-content">
+      <div class="preloader-header">
+        <div class="preloader-brand-wrap">
+          <span class="preloader-dot"></span>
+          <span class="preloader-brand">DSC 2.0</span>
+        </div>
+        <span class="preloader-status">LOADING ARCHIVE</span>
+        <span class="preloader-year">©2026</span>
+      </div>
+      <div class="preloader-center">
+        <div class="preloader-word-wrap">
+          <span class="preloader-word" id="preloader-word">INNOVATION</span>
+        </div>
+        <div class="preloader-counter-wrap">
+          <span class="preloader-counter" id="preloader-counter">00</span>
+          <span class="preloader-percent">%</span>
+        </div>
+      </div>
+      <div class="preloader-footer">
+        <span class="preloader-tagline">CODE • DESIGN • COMMUNITY</span>
+        <div class="preloader-progress-track">
+          <div class="preloader-progress-fill" id="preloader-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="flex" id="main-nav">
+    <div class="nav-left">
+      <span class="nav-dot"></span>
+      <a href="/" class="nav-logo">DSC 2.0</a>
+    </div>
+    <button class="nav-menu-btn" id="nav-menu-btn" aria-label="Toggle menu">
+      <span class="menu-line"></span>
+      <span class="menu-line"></span>
+    </button>
+  </nav>
+
+  <!-- Fullscreen Menu Overlay -->
+  <div class="menu-overlay" id="menu-overlay">
+    <div class="menu-overlay-header">
+      <div class="nav-left">
+        <span class="nav-dot" style="background: var(--bg);"></span>
+        <a href="/" class="nav-logo" style="color: var(--bg);">DSC 2.0</a>
+      </div>
+      <button class="nav-menu-btn menu-close-btn" id="menu-close-btn" aria-label="Close menu">
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+      </button>
+    </div>
+    <nav class="menu-nav">
+      <ul class="menu-list">
+        <li><a href="#hero" class="menu-link" data-index="01">Home</a></li>
+        <li><a href="#" class="menu-link" data-index="02">About</a></li>
+        <li><a href="#" class="menu-link" data-index="03">Projects</a></li>
+        <li><a href="#" class="menu-link" data-index="04">Events</a></li>
+        <li><a href="#" class="menu-link" data-index="05">Community</a></li>
+        <li><a href="#" class="menu-link" data-index="06">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="menu-footer">
+      <div class="menu-socials">
+        <a href="#">Twitter</a>
+        <a href="#">GitHub</a>
+        <a href="#">Discord</a>
+        <a href="#">LinkedIn</a>
+      </div>
+      <p class="menu-copyright">© 2026 DSC 2.0</p>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <!-- Unified CSS Grid: 8 Image Slots + Center Tagline -->
+    <div class="hero-image-grid">
+      <div class="grid-item gi-1" data-slot="1" data-tagline="©DSC — PORTRAIT<br>PHOTOGRAPHY<br>COLLECTION">
+        <div class="skeleton"></div>
+      </div>
+      <div class="grid-item gi-2" data-slot="2" data-tagline="©DSC — GRAPHIC<br>DESIGN &amp; VISUAL<br>IDENTITY">
+        <div class="skeleton"></div>
+      </div>
+      <div class="grid-item gi-tagline">
+        <p class="hero-tagline">©DSC — CODE,<br>INNOVATION &amp; DESIGN<br>COMMUNITY</p>
+      </div>
+      <div class="grid-item gi-3" data-slot="3" data-tagline="©DSC — MOTION<br>GRAPHICS &amp; 3D<br>ANIMATION">
+        <div class="skeleton"></div>
+      </div>
+      <div class="grid-item gi-4" data-slot="4" data-tagline="©DSC — VIDEO<br>EDITING &amp; POST<br>PRODUCTION">
+        <div class="skeleton"></div>
+      </div>
+      <div class="grid-item gi-5" data-slot="5" data-tagline="©DSC — STREET<br>PHOTOGRAPHY<br>& CANDID">
+        <div class="skeleton"></div>
+      </div>
+      <div class="grid-item gi-6 accent-card" data-slot="6" data-tagline="©DSC — BRANDING<br>& CREATIVE<br>DIRECTION">
+        <div class="skeleton"></div>
+      </div>
+      <div class="grid-item gi-7" data-slot="7" data-tagline="©DSC — EDITORIAL<br>& CONCEPTUAL<br>PHOTOGRAPHY">
+        <div class="skeleton"></div>
+      </div>
+      <div class="grid-item gi-8" data-slot="8" data-tagline="©DSC — SHORT FILM<br>& CINEMATIC<br>VISUALS">
+        <div class="skeleton"></div>
+      </div>
+    </div>
+    <!-- Giant Title Strip -->
+    <div class="hero-title-strip">
+      <h1 class="hero-mega-text hero-mega-left">DEVELOPER</h1>
+      <div class="hero-title-center">
+        <span class="title-center-line-1">©DSC 2.0</span>
+        <span class="title-center-line-2">LIVE IN A WORLD</span>
+        <span class="title-center-line-3">OF CREATIVE CODE</span>
+        <span class="title-center-rule"></span>
+      </div>
+      <h1 class="hero-mega-text hero-mega-right">COMMUNITY</h1>
+    </div>
+  </section>
+
+  <!-- Red Theme Section -->
+  <section class="red-section" id="about">
+    <div class="red-section-inner">
+      <div class="red-section-header">
+        <span class="red-label">02 — ABOUT</span>
+        <h2 class="red-heading">WE BUILD<br>THE FUTURE</h2>
+      </div>
+      <div class="red-section-body">
+        <p class="red-description">
+          A collective of developers, designers, and creators pushing boundaries
+          through code. We don't just follow trends — we set them. From open-source
+          tools to immersive experiences, every project is a statement.
+        </p>
+        <div class="red-stats">
+          <div class="red-stat">
+            <span class="red-stat-number">150+</span>
+            <span class="red-stat-label">Members</span>
+          </div>
+          <div class="red-stat">
+            <span class="red-stat-number">40+</span>
+            <span class="red-stat-label">Projects</span>
+          </div>
+          <div class="red-stat">
+            <span class="red-stat-number">12</span>
+            <span class="red-stat-label">Events / Year</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="red-section-marquee" aria-hidden="true">
+      <span>CODE — DESIGN — INNOVATE — BUILD — SHIP — </span>
+      <span>CODE — DESIGN — INNOVATE — BUILD — SHIP — </span>
+    </div>
+  </section>
+
+  <!-- Bottom Gaussian Blur Overlay (Pinned to bottom 25%) -->
+  <div class="bottom-blur" aria-hidden="true"></div>
+
+  <footer></footer>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="menu.js"></script>
+</body>
+
+</html>
