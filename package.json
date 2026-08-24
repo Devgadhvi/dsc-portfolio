@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "DSC 2.0 Portfolio",
   "scripts": {
-    "start": "node index.js",
-    "dev": "node index.js",
+    "start": "node server.js",
+    "dev": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
