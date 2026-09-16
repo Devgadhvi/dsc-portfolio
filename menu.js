@@ -92,43 +92,129 @@ function loadHeroImages(onAllLoaded) {
 }
 
 /**
- * WarholArts / Blacklead Studio Style Editorial Preloader
- * Live 0% -> 99% counter holding until assets resolve, then 100% split curtain reveal
+ * STILL PROCESSING_ | Pitch Black Preloader Engine
+ * Drives the segmented progress bar from 0% → 99% (holding until assets ready),
+ * then completes to 100% and fades out to reveal the main site.
  */
 function initEditorialPreloader() {
+  const TOTAL_SEGMENTS = 24;
   const preloaderEl = document.getElementById('preloader');
-  const counterEl = document.getElementById('preloader-counter');
-  const wordEl = document.getElementById('preloader-word');
-  const progressFillEl = document.getElementById('preloader-progress-fill');
-  const statusEl = document.querySelector('.preloader-status');
+  const segmentStrip = document.getElementById('preloader-segments');
+  const pctText = document.getElementById('preloader-pct');
+  const statusText = document.getElementById('preloader-status-text');
+  const badgeEl = document.getElementById('preloader-badge');
+  const subStatusEl = document.getElementById('preloader-sub-status');
 
-  if (!preloaderEl || !counterEl) return;
+  if (!preloaderEl || !segmentStrip) return;
 
   document.body.classList.add('loading');
 
-  const words = ['CREATIVE', 'INNOVATION', 'DESIGN', 'COMMUNITY', 'ARCHIVE', 'DSC 2.0'];
-  let wordIndex = 0;
+  // Create segment elements
+  const segmentElements = [];
+  for (let i = 0; i < TOTAL_SEGMENTS; i++) {
+    const seg = document.createElement('div');
+    seg.className = 'preloader-segment';
+    segmentStrip.appendChild(seg);
+    segmentElements.push(seg);
+  }
 
-  // Kinetic word cycle
-  const wordInterval = setInterval(() => {
-    if (wordIndex < words.length - 1) {
-      wordIndex++;
-      if (wordEl && typeof gsap !== 'undefined') {
-        gsap.timeline()
-          .to(wordEl, { y: -10, opacity: 0, duration: 0.15, ease: 'power1.in' })
-          .call(() => { wordEl.textContent = words[wordIndex]; })
-          .fromTo(wordEl, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: 'expo.out' });
-      } else if (wordEl) {
-        wordEl.textContent = words[wordIndex];
+  // Audio context for tick sounds
+  let audioCtx = null;
+
+  function playTickSound() {
+    try {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(360, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(70, audioCtx.currentTime + 0.035);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.035);
+    } catch(e) { /* Autoplay policy fallback */ }
+  }
+
+  // Update visual display
+  function updateDisplay(pct) {
+    const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+    const activeCount = Math.round((clamped / 100) * TOTAL_SEGMENTS);
+
+    let changed = false;
+    segmentElements.forEach((el, index) => {
+      const shouldBeActive = index < activeCount;
+      if (el.classList.contains('active') !== shouldBeActive) changed = true;
+      el.classList.toggle('active', shouldBeActive);
+    });
+
+    if (pctText) pctText.textContent = `${clamped}%`;
+    segmentStrip.setAttribute('aria-valuenow', clamped);
+
+    if (changed) playTickSound();
+
+    // Update status labels
+    if (clamped >= 100) {
+      if (badgeEl) { badgeEl.textContent = 'ARRIVED'; badgeEl.style.backgroundColor = '#ffffff'; badgeEl.style.color = '#000000'; }
+      if (subStatusEl) subStatusEl.textContent = 'PROTOCOL COMPLETE';
+      if (statusText) statusText.textContent = 'READY';
+    } else if (clamped >= 99) {
+      if (badgeEl) { badgeEl.textContent = 'SYNCING'; badgeEl.style.backgroundColor = '#ff1e27'; badgeEl.style.color = '#ffffff'; }
+      if (subStatusEl) subStatusEl.textContent = 'WAITING FOR ASSETS';
+      if (statusText) statusText.textContent = 'SYNCING ASSETS';
+    } else if (clamped > 0) {
+      if (badgeEl) { badgeEl.textContent = 'IN TRANSIT'; badgeEl.style.backgroundColor = '#ff1e27'; badgeEl.style.color = '#ffffff'; }
+      if (subStatusEl) subStatusEl.textContent = 'STILL PROCESSING';
+      if (statusText) statusText.textContent = 'LOADING ASSETS';
     }
-  }, 320);
+  }
+
+  // Exit sequence: fade out preloader, reveal site
+  let exitTriggered = false;
+
+  function runExitSequence() {
+    if (exitTriggered) return;
+    exitTriggered = true;
+
+    updateDisplay(100);
+
+    // Short pause at 100% so user sees "ARRIVED" state
+    setTimeout(() => {
+      if (typeof gsap !== 'undefined') {
+        // Scale down the poster card with GSAP
+        gsap.to('#preloader-poster', {
+          scale: 0.92,
+          opacity: 0,
+          duration: 0.5,
+          ease: 'power2.in',
+          onComplete: () => {
+            // Fade the black background
+            preloaderEl.classList.add('preloader-exit');
+            setTimeout(() => {
+              preloaderEl.style.display = 'none';
+              document.body.classList.remove('loading');
+              initHeroEntrance();
+            }, 650);
+          }
+        });
+      } else {
+        preloaderEl.classList.add('preloader-exit');
+        setTimeout(() => {
+          preloaderEl.style.display = 'none';
+          document.body.classList.remove('loading');
+          initHeroEntrance();
+        }, 650);
+      }
+    }, 400);
+  }
 
   // Asset readiness tracker
-  const checkAssets = () => {
-    assetsReady = true;
-  };
-
+  const checkAssets = () => { assetsReady = true; };
   loadHeroImages(checkAssets);
   if (document.readyState === 'complete') {
     checkAssets();
@@ -136,75 +222,23 @@ function initEditorialPreloader() {
     window.addEventListener('load', checkAssets);
   }
 
-  // Counter animation logic (0% -> 99% with hold at 99 until assetsReady)
-  const counterState = { val: 0 };
-  let exitTriggered = false;
-
-  function runExitSequence() {
-    if (exitTriggered) return;
-    exitTriggered = true;
-    clearInterval(wordInterval);
-
-    if (wordEl) wordEl.textContent = 'DSC 2.0';
-    if (statusEl) statusEl.textContent = 'READY';
-
-    if (typeof gsap !== 'undefined') {
-      const exitTl = gsap.timeline({
-        onComplete: () => {
-          preloaderEl.style.display = 'none';
-          document.body.classList.remove('loading');
-        }
-      });
-
-      // 1. Content fade & scale out
-      exitTl.to('.preloader-content', {
-        y: -30,
-        opacity: 0,
-        scale: 0.96,
-        duration: 0.5,
-        ease: 'power2.in'
-      })
-      // 2. Signature Shutter Split Curtain Reveal
-      .to('.preloader-curtain-top', {
-        yPercent: -100,
-        duration: 0.95,
-        ease: 'power4.inOut'
-      }, '-=0.15')
-      .to('.preloader-curtain-bottom', {
-        yPercent: 100,
-        duration: 0.95,
-        ease: 'power4.inOut'
-      }, '<')
-      // 3. Chain seamlessly into hero entrance animation
-      .add(() => {
-        initHeroEntrance();
-      }, '-=0.55');
-
-    } else {
-      preloaderEl.style.display = 'none';
-      document.body.classList.remove('loading');
-      initHeroEntrance();
-    }
-  }
-
+  // Animated counter logic using GSAP or fallback
   if (typeof gsap !== 'undefined') {
-    // Initial fast climb to 99%
+    const counterState = { val: 0 };
+
+    // Animate from 0 → 99
     gsap.to(counterState, {
       val: 99,
-      duration: 1.4,
+      duration: 2.0,
       ease: 'power2.out',
       onUpdate: () => {
-        const rounded = Math.round(counterState.val);
-        counterEl.textContent = rounded < 10 ? `0${rounded}` : `${rounded}`;
-        if (progressFillEl) progressFillEl.style.width = `${rounded}%`;
+        updateDisplay(Math.round(counterState.val));
       },
       onComplete: () => {
-        // If assets already finished, complete to 100 immediately
         if (assetsReady) {
           finishToHundred();
         } else {
-          // Otherwise hold at 99% until assets ready
-          if (statusEl) statusEl.textContent = 'SYNCING ASSETS';
+          // Hold at 99% until assets ready
           const waitInterval = setInterval(() => {
             if (assetsReady) {
               clearInterval(waitInterval);
@@ -221,22 +255,27 @@ function initEditorialPreloader() {
         duration: 0.25,
         ease: 'power1.out',
         onUpdate: () => {
-          counterEl.textContent = '100';
-          if (progressFillEl) progressFillEl.style.width = '100%';
+          updateDisplay(Math.round(counterState.val));
         },
         onComplete: () => {
           setTimeout(runExitSequence, 120);
         }
       });
     }
-
   } else {
-    // Fallback if GSAP is unavailable
-    setTimeout(() => {
-      counterEl.textContent = '100';
-      if (progressFillEl) progressFillEl.style.width = '100%';
-      setTimeout(runExitSequence, 200);
-    }, 1200);
+    // Fallback: simple interval-based animation
+    let fallbackPct = 0;
+    const fallbackInterval = setInterval(() => {
+      if (fallbackPct < 99) {
+        const step = Math.random() > 0.6 ? 3 : (Math.random() > 0.3 ? 2 : 1);
+        fallbackPct = Math.min(99, fallbackPct + step);
+        updateDisplay(fallbackPct);
+      } else if (assetsReady) {
+        clearInterval(fallbackInterval);
+        updateDisplay(100);
+        setTimeout(runExitSequence, 200);
+      }
+    }, 60);
   }
 }
 
